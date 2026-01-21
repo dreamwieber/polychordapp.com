@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8"/>
+		<title>polychord: support</title>
+		<!--[if lt IE 9]>
+			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+		<![endif]-->
+		<link rel="stylesheet" media="all" href="stylesheets/lessframework.css"/>
+		<style type="text/css" media="screen">
+			h3,h2 {
+				margin-top:2em;
+			}
+		</style>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<!-- Adding "maximum-scale=1" fixes the Mobile Safari auto-zoom bug: http://filamentgroup.com/examples/iosScaleBug/ -->
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-7058828-4']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+	</head>
+
+	<body lang="en">
+		<div id="container">
+
+			<nav id="top_nav">
+
+					<ul>
+						<li>
+							<a href="videos.html">Watch &amp; Learn</a>
+						</li>
+						<li>
+							<a href="listen.html">Listen</a>
+						</li>
+						<li>
+							<a href="features.html">Features</a>
+						</li>
+						<li>
+							<a href="gallery.html">Gallery</a>
+						</li>
+						<li>
+							<a href="https://apps.apple.com/us/app/polychord/id402625491"><img alt="buy polychord" src="images/buy-button.png" style="vertical-align:text-top;position:relative;top:-.5em"></a>
+						</li>
+
+					</ul>	<a href="index.html"  ><img alt="polychord" src="images/polychordLogo.png" style="position:absolute;left:0;top:-15px"></a>
+
+			</nav>
+
+
+			<img src="midisupport.png" alt="" >
+			<object width="640" height="385"><param name="movie" value="http://www.youtube.com/v/nYlKIsR6-Iw?fs=1&amp;hl=en_US"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="http://www.youtube.com/v/nYlKIsR6-Iw?fs=1&amp;hl=en_US" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="640" height="385"></embed></object>
+			<p>In this tutorial, you'll learn how to set up polychord as a MIDI controller using OS X and your WiFi connection. This will allow you to play software instruments in programs like GarageBand, Logic, ProTools, etc, using polychord as a keyboard.</p>
+			<p>It's very easy to do, and takes just a couple of minutes, so let's get started.</p>
+			<h3>What you need:</h3>
+			<ul class="faq">
+				<li>iPad with iOS 4.2</li>
+				<li>polychord with version 1.0.2 update</li>
+				<li>OS X Tiger or greater (There are options for windows users, see below)</li>
+				<li>a WiFi connection</li>
+				<li>MIDI compatible music software of your choice (GarageBand, Logic, proTools, etc)</li>
+			</ul>
+			<h3>Step 1: Audio MIDI Setup</h3>
+			<p>Find the program in OS X called "Audio MIDI Setup" (applications/utilities/)</p>
+			<img src="step1.png" alt="" >
+			<h3>Step 2: Open the MIDI window</h3>
+			<p>From the Audio MIDI Setup main menu, goto Window>Show MIDI Window (if the MIDI window is not already shown)</p>
+			<img src="step2.png" alt="" >
+			<h3>Step 3: Open the Network window</h3>
+			<p>Double click the network icon in the MIDI studio window</p>
+			<img src="step3.png" alt="" >
+			<h3>Step 4: Create a session</h3>
+			<p>Click the plus (+) icon under the 'My Sessions' to create a new network session. (The network session you've just made will be automatically saved, so the next time you open Audio MIDI Setup, you won't have to do this step again.)</p>
+			<img src="step4.png" alt="" >
+			<h3>Step 5: Activate the session</h3>
+			<p>Make sure the check box next to the session you just created is checked. (If you've done this step before, it will probably already be checked.) Also make sure that the 'Enabled' check box is checked under the Session pane to the right. Note that your port number may be different than the one in our screenshot -- that's OK, and you can leave it set to your default number.</p>
+			<img src="step5.png" alt="" >
+			<h3>Step 6: Connect your iPad </h3>
+			<p>Make sure that polychord is open and running on your iPad.  (If it's not,  Audio MIDI Setup won't see your iPad.) When you see your iPad's name appear in the 'Directory' pane of the MIDI Network Setup window, select your iPad's name and click the 'connect' button. (If you do not see your iPad, see <a href="#troubleshooting">troubleshooting</a> below)</p>
+			<img src="step6.png" alt="" >
+			<h3 id="troubleshooting">Troubleshooting</h3>
+			<p>If your iPad does not appear in the 'Directory' pane of the MIDI Network Setup window, or you're having trouble, try restarting your computer -- this has been reported as a simple fix by one of our friends. Also, restarting the iPad itself is sometimes necessary.</p>
+			<p><em>Please be aware that there are numerous possible hardware configurations, and we are not able to test them all. If your router/computer setup does not work with WiFi MIDI, we appreciate your patience as we continue developing more MIDI options.</em></p>
+			<h2>You're ready to go</h2>
+			<p>Your iPad and polychord are now ready to be used as a MIDI controller. If you want to do a simple test, fire up GarageBand, select a software instrument track (like the "Grand Piano"), and start playing polychord.</p>
+			<p>More advanced users might be interested to know that polychord's chord circle buttons send MIDI on channel 1, and the strum keys send MIDI on channel 2. That means that in fully-featured programs like Logic Pro, you can control two different instruments at the same time.  (For instance, try having the chord circles play an string section while the strum keys play a grand piano. Now you're conducting an orchestra!)</p>
+			<p>We hope this tutorial was easy to understand, and that you're ready to start making amazing music with polychord and MIDI. If you have trouble, please take a look at the OS X docs on network MIDI, and check out our <a href="http://www.polychordapp.com/support.html">support page</a> if you need further help.</p>
+			<h3 id="troubleshooting">What about Windows?</h3>
+			<p>There are free utilities for using WiFi MIDI on windows. See the <a href="http://www.facebook.com/pages/Polychord-App/115560008506036">Polychord facebook page</a> where windows users have posted links to the wall (click the 'polychord + others' tab) to a program that will connect polychord MIDI in windows. At this time we're not allowed to directly link to the utility's website due to licensing constraints.</p>
+			<h3 id="tips">Tips for sending Drums and Arpeggiator through MIDI</h3>
+			<p>If you are not an advanced user, or if you are using a simple environment like Garageband, you will likely need to send out instruments over MIDI one at a time. Let's say you want to record drums from polychord through MIDI into garageband. We suggest you create a drum track, and then record only the drums (and no other instruments), and then after you've finished, repeat for other additional instruments. Programs like Garageband don't split all of the instruments automatically.</p>
+			<h3 id="advanced">Advanced Tips</h3>
+			<p>We've heard that setting up an 'ad hoc' network can improve MIDI latency. If you are sending out a lot of MIDI at once (arpeggiator, drums, etc) it may be helpful to set up one of these networks. We will eventually provide more info on how to do this, but for now please consult google.</p>
+			<h3>Channels</h3>
+			<p>For your convenience, we've set up polychord's MIDI out so that each instrument is on a separate channel.</p>
+
+				<ul class="faq">
+					<li>Chords: Channel 1</li>
+					<li>Strum Keys: Channel 2</li>
+					<li>Bass: Channel 3</li>
+					<li>Arpeggiator: Channel 4</li>
+					<li>Drums: Channel 10</li>
+				</ul>
+				<br>
+			<p>It's important to realize that if you are sending bass, drums and arpeggiator out through MIDI you will need to use a program like Logic Pro if you want to be able to split the instruments to separate tracks all at once. This is beyond the scope of the kind of support we can provide here, so we ask you to please consult the user manuals for your specific environment.</p>
+
+				<iframe src="http://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fpolychordapp.com/midi.html&amp;layout=button_count&amp;show_faces=false&amp;width=70&amp;action=like&amp;font=arial&amp;colorscheme=dark&amp;height=21" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:70px; height:21px;" allowTransparency="true"></iframe>
+
+
+
+				<div style="clear:both"><br></div>
+
+					<div style="clear:both"><br></div>
+					<div id="footer">
+						<ul>
+							<li>
+								<a href="https://www.facebook.com/pages/Polychord-App/115560008506036?ref=ts"><img alt="" src="images/facebook.png" style="vertical-align:-.1em"> Join our facebook page</a>
+							</li><!--
+							--><li>
+								<a href="https://twitter.com/#!/polychordapp"><img alt="" src="images/twitter.png" style="vertical-align:-.1em"> Follow us on twitter</a>
+							</li><!--
+							--><li>
+								<a href="support.html"><img alt="" src="images/help.png" style="vertical-align:-.1em"> Help &amp; Support</a>
+							</li><!--
+							--><li style="margin-right:0">
+								<img  alt="" src="images/blogSoon.png" style="vertical-align:-.1em;"><span class="disabled"> Blog (coming soon)</span>
+							</li>
+						</ul><br/><br/>
+							<div style="clear:both">
+							 <a href="/about.html">About Apposite</a><br/><br/>
+							</div>
+						<p class="copyright">Polychord and the Polychord logo are trademarks of <a href="http://www.apposite.ai">Apposite</a>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. iPad is a trademark of Apple Inc.</p>
+					</div>
+			</div>
+		</body>
+	</html>
