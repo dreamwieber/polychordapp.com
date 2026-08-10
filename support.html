@@ -11,6 +11,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Darker+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I use the Polychord AUv3 plugin?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The Polychord AUv3 is a MIDI-effect plugin: it puts the chord grid inside your host, where it plays the host's instruments. Add it as a MIDI effect on an instrument track in a DAW that supports MIDI effect plug-ins, like Logic Pro. Hosts that only support AUv3 instruments won't list a MIDI effect — that's a host limitation, not a missing install." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use Polychord to play other instruments over MIDI?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Turn on MIDI output in the MIDI settings panel and Polychord will play any app or hardware that accepts MIDI. You can also split MIDI output across channels to drive multiple instruments at once in DAWs like Logic Pro." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I trigger Polychord's chords from a hardware keyboard?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. With MIDI input enabled, incoming notes trigger Polychord's chords. Set the base note the chords are mapped from in the MIDI settings panel." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get a Polychord performance into my DAW?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Two ways: bounce to audio, or export multi-track MIDI — chords, strum, bass, arpeggiator, and drums each arrive on their own track, ready to reassign to your own instruments." }
+      },
+      {
+        "@type": "Question",
+        "name": "I'm trying to play a song and I'm missing a chord I need.",
+        "acceptedAnswer": { "@type": "Answer", "text": "The chords on screen are the chords that fit the musical key you've chosen. Flip through the keys along the top of the screen (C through B, major and minor) until you find the one that has all the chords the song needs, or try a different chord palette." }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --color-bg: #0f0f0e;

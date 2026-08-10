@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://polychordapp.com/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polychordapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://polychordapp.com/ja/"/>
+  </url>
+  <url>
+    <loc>https://polychordapp.com/ja/</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polychordapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://polychordapp.com/ja/"/>
+  </url>
+  <url>
+    <loc>https://polychordapp.com/support.html</loc>
+    <lastmod>2026-08-10</lastmod>
+  </url>
+  <url>
+    <loc>https://polychordapp.com/archive.html</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polychordapp.com/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://polychordapp.com/ja/archive.html"/>
+  </url>
+  <url>
+    <loc>https://polychordapp.com/ja/archive.html</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://polychordapp.com/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://polychordapp.com/ja/archive.html"/>
+  </url>
+</urlset>

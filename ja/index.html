@@ -487,6 +487,81 @@
 
     .accolade-laurel { width: 60px; height: auto; opacity: 0.5; }
 
+    /* Archive */
+    .archive-section { position: relative; z-index: 1; background: var(--color-bg); padding: 6rem 3rem; }
+    .archive-card {
+      display: block;
+      max-width: 720px;
+      margin: 0 auto;
+      border: 1px solid var(--color-border);
+      text-decoration: none;
+      color: var(--color-text);
+      transition: border-color 0.4s var(--ease-out-expo);
+    }
+
+    .archive-card:hover { border-color: var(--color-text-subtle); }
+
+    .archive-card figure {
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .archive-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .archive-card:hover img { transform: scale(1.05); }
+
+    .archive-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .archive-card-title {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+      transition: color 0.3s ease;
+    }
+
+    .archive-card:hover .archive-card-title { color: var(--color-accent); }
+
+    .archive-card-sub {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+
+    .archive-card-arrow {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .archive-card:hover .archive-card-arrow {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      transform: translate(1px, -1px);
+    }
+
     /* CTA Section */
     .cta-section {
       position: relative;
@@ -611,6 +686,8 @@
       .studio-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .ownership-section { padding: 6rem 1.5rem; }
       .quote-section { padding: 4rem 1.5rem; }
+      .archive-section { padding: 4rem 1.5rem; }
+      .archive-card-row { padding: 1.25rem 1.5rem; }
       .cta-section { padding: 6rem 1.5rem; }
 
       footer {
@@ -634,6 +711,7 @@
       <li><a href="#features">機能</a></li>
       <li><a href="#watch">ビデオ</a></li>
       <li><a href="#studio">スタジオで</a></li>
+      <li><a href="/ja/archive.html">アーカイブ</a></li>
       <li><a href="/support.html">サポート</a></li>
       <li><a href="https://www.apposite.ai">Apposite</a></li>
       <li><a href="/" lang="en">English</a></li>
@@ -771,6 +849,25 @@
       </div>
     </section>
 
+    <section class="archive-section" id="archive">
+      <a href="/ja/archive.html" class="archive-card">
+        <figure>
+          <img id="archive-card-img" src="../images/archive/ad-chair.jpg" alt="2010年のPolychord初期広告" loading="lazy">
+        </figure>
+        <div class="archive-card-row">
+          <div>
+            <p class="archive-card-title">画像アーカイブ</p>
+            <p class="archive-card-sub">iPadが生まれたばかりの2010年、最初期の広告たち。</p>
+          </div>
+          <span class="archive-card-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M7 17L17 7M17 7H7M17 7V17"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </section>
+
     <section class="cta-section" id="download">
       <p class="cta-label">好評配信中</p>
       <a href="https://apps.apple.com/jp/app/polychord/id402625491" target="_blank" rel="noopener" class="cta-icon">
@@ -799,6 +896,11 @@
   </footer>
 
   <script>
+    const archiveImg = document.getElementById('archive-card-img');
+    if (archiveImg && Math.random() < 0.5) {
+      archiveImg.src = '../images/archive/ad-band.jpg';
+    }
+
     const nav = document.querySelector('nav');
     const heroBg = document.querySelector('.hero-bg');
     const heroContent = document.querySelector('.hero-content');
