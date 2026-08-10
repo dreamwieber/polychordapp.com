@@ -1,106 +1,840 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polychord: Chord Instrument for iPad</title>
+  <meta name="description" content="Polychord turns your iPad into a chord instrument — a full band at your fingertips. Chord circles, strum keys, auto accompany, multi-track MIDI export, and an AUv3 chord plugin. One-time purchase.">
+  <link rel="canonical" href="https://polychordapp.com/">
+  <link rel="alternate" hreflang="en" href="https://polychordapp.com/">
+  <link rel="alternate" hreflang="ja" href="https://polychordapp.com/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://polychordapp.com/">
+  <meta property="og:title" content="Polychord: Chord Instrument for iPad">
+  <meta property="og:description" content="A full band at your fingertips. Chord circles, strum keys, auto accompany, multi-track MIDI export, and an AUv3 chord plugin — one-time purchase, no subscription.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://polychordapp.com/">
+  <meta property="og:image" content="https://polychordapp.com/images/shots/shot-2.jpg">
+  <link href="images/polychord-icon.png" rel="shortcut icon" type="image/png">
+  <link href="images/polychord-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Darker+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Polychord: Chord Instrument",
+    "operatingSystem": "iPadOS",
+    "applicationCategory": "MusicApplication",
+    "url": "https://polychordapp.com/",
+    "downloadUrl": "https://apps.apple.com/us/app/polychord/id402625491",
+    "author": { "@type": "Organization", "name": "Apposite", "url": "https://www.apposite.ai" }
+  }
+  </script>
+  <style>
+    :root {
+      --color-bg: #0f0f0e;
+      --color-bg-elevated: #171715;
+      --color-text: #f5f3ef;
+      --color-text-muted: #a09a8f;
+      --color-text-subtle: #5c584f;
+      --color-accent: #c4492f;
+      --color-border: rgba(245, 243, 239, 0.08);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Darker Grotesque', -apple-system, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-	<head>
-		<meta charset="utf-8"/>
-		<title>polychord: iPad App for Music Creation and Performance</title>
-		<!--[if lt IE 9]>
-			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-		<![endif]-->
-		<link rel="stylesheet" media="all" href="stylesheets/lessframework.css"/>
-		<meta name="viewport" content="width=device-width, initial-scale=1"/>
-		<!-- Adding "maximum-scale=1" fixes the Mobile Safari auto-zoom bug: http://filamentgroup.com/examples/iosScaleBug/ -->
-<script type="text/javascript">
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-7058828-4']);
-  _gaq.push(['_trackPageview']);
+    html { font-size: 16px; scroll-behavior: smooth; }
 
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+    }
 
-</script>
-	</head>
+    ::selection { background: var(--color-accent); color: white; }
 
-	<body lang="en">
-		<div id="container">
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
 
-			<br>
-			<article style="clear:both">
-				<header style="text-align:center">
-					<h4>Performable. Recordable.</h4>
-					<h5>Version 2.9 with <a href="http://audiob.us">Audiobus</a> support is available today! Watch <a href="http://www.youtube.com/watch?v=Zg7H-ogp0K8">a demo of what it can do</a>.</h5>
-					<a href="https://apps.apple.com/us/app/polychord/id402625491"><img alt="" src="images/polychord_hero.jpg" id="hero_image" style="width:100%;height:auto;position:relative;top:.5em;display:inline-block;"></a>
-						<h1 style="font-family:helvetica;letter-spacing:-3px;color:black;font-size:58px;margin-top:-20px">polychord 2.9 <img src="images/staffFavoriteSmall.png" alt="Apple Staff Favorite" style="z-index:2;position:relative;top:10px"></h1>
-						<a href="https://apps.apple.com/us/app/polychord/id402625491"><img alt="available on the app store" src="images/appStore.png" style="vertical-align:text-top;position:relative;"></a><a href="https://apps.apple.com/us/app/polychord/id402625491"><img alt="buy polychord" src="images/buy-button.png" style="vertical-align:text-top;position:relative;top:6px"></a>
-						<br>
-				</header>
-				<aside  style="float:right"><img src="images/musician.jpg" alt=""></aside>
-				<br><br>
-				<p style="">Whether you're an accomplished musician or an absolute beginner, you're going to love polychord. Developed exclusively for the iPad™, polychord is drums, bass, chords, and accompaniment all wrapped into one. Anyone can compose and perform music with easy access to over 60 chords at once, and elegant 'strum keys' that let you smoothly strum chords and play scales.</p>
+    nav.scrolled {
+      background: rgba(15, 15, 14, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
 
-				<p>&#9734;&#9734;&#9734;&#9734;&#9734; Supports MIDI via WiFi, USB, and <a href="features.html#midi">virtual MIDI between compatible iOS apps.</a></p>
-				<h4>Great Reviews:</h4>
-				<blockquote>"I'm having great fun making pretty music with Polychord. "</blockquote>
-				<em>Wire to the Ear</em><br><br>
+    .logo {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      text-decoration: none;
+    }
 
+    .nav-links { display: flex; gap: 3rem; list-style: none; }
 
-				<blockquote>"It has to be one of the most straightforward to use apps I've seen."</blockquote>
-					<em>The Palm Sounds</em><br><br>
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
 
-				<blockquote>"Much easier to understand than most of the musical Apps currently available"</blockquote>
-					<em>iSmashPhone</em><br><br>
-			</article>
-			<div id="featured">
-				<div class="box">
-					<a href="videos.html"><img src="images/watch.jpg" alt=""></a>
-					<a href="videos.html"><h4>Watch &amp; Learn</h4></a>
-					<p>Check out our videos and see what you can do with polychord.</p>
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--color-text);
+      transition: width 0.4s var(--ease-out-expo);
+    }
 
-				</div>
-				<div class="box col">
-					<a href="listen.html"><img src="images/listen.jpg" alt=""></a>
-					<a href="listen.html"><h4>Listen</h4></a>
-					<p>polychord lets you share with SoundCloud. Listen to some demos by us and our friends.</p>
-				</div>
-				<div class="box col">
-					<a href="features.html"><img src="images/features.jpg" alt=""></a>
-					<a href="features.html"><h4>Features</h4></a>
-					<p>Behind a simple, elegant UI, polychord has many options to explore. Check it out.</p>
-				</div>
-				<div class="box col" style="padding-right:0">
-					<a href="gallery.html"><img src="images/theAds2.jpg" alt=""></a>
-					<a href="gallery.html"><h4>Gallery</h4></a>
-					<p>Browse our image archive.</p>
-				</div>
+    .nav-links a:hover { color: var(--color-text); }
+    .nav-links a:hover::after { width: 100%; }
 
+    /* Mobile Menu */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 101;
+    }
 
-			</div>
-			<div style="clear:both"><br></div>
-			<div id="footer">
-				<ul>
-					<li>
-						<a href="https://www.facebook.com/pages/Polychord-App/115560008506036?ref=ts"><img alt="" src="images/facebook.png" style="vertical-align:-.1em"> Join our facebook page</a>
-					</li><!--
-					--><li>
-						<a href="https://twitter.com/#!/polychordapp"><img alt="" src="images/twitter.png" style="vertical-align:-.1em"> Follow us on twitter</a>
-					</li><!--
-					--><li>
-						<a href="support.html"><img alt="" src="images/help.png" style="vertical-align:-.1em"> Help &amp; Support</a>
-					</li><!--
-					--><li style="margin-right:0">
-						<img  alt="" src="images/blogSoon.png" style="vertical-align:-.1em;"><span class="disabled"> Blog (coming soon)</span>
-					</li>
-				</ul><br/><br/>
-					<div style="clear:both">
-					 <a href="/about.html">About Apposite</a><br/><br/>
-					</div>
-				<p class="copyright">Polychord and the Polychord logo are trademarks of <a href="http://www.apposite.ai">Apposite</a>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. iPad is a trademark of Apple Inc.</p>
-			</div>
-		</div>
-	</body>
+    .nav-toggle span {
+      width: 20px; height: 1.5px;
+      background: var(--color-text);
+      transition: all 0.3s ease;
+    }
 
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 3rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      will-change: opacity, transform;
+    }
+
+    .hero-bg img,
+    .hero-bg video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 15, 14, 0.3) 0%,
+        rgba(15, 15, 14, 0.1) 30%,
+        rgba(15, 15, 14, 0.4) 60%,
+        rgba(15, 15, 14, 0.95) 100%
+      );
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--color-text-muted);
+      margin-bottom: 1rem;
+      text-shadow: 0 1px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-text-muted);
+      margin-bottom: 2.5rem;
+      text-shadow: 0 1px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .announce-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      background: rgba(15, 15, 14, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin-bottom: 2rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .announce-pill:hover { border-color: var(--color-text-subtle); }
+    .announce-pill .accent { color: var(--color-accent); }
+
+    .hero-cta {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+    }
+
+    .btn-outline {
+      color: var(--color-text);
+      padding: 1rem 2rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-text);
+      color: var(--color-bg);
+      border-color: var(--color-text);
+    }
+
+    .app-store-badge {
+      height: 44px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0.9;
+    }
+
+    .app-store-badge:hover { transform: translateY(-2px); opacity: 1; }
+
+    /* Content Sections */
+    .content-section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 3rem;
+      background: var(--color-bg);
+    }
+
+    .content-section-inner { max-width: 720px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    .content-section h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .content-section p {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .content-section p:last-child { margin-bottom: 0; }
+
+    /* Feature list */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature { text-align: left; }
+
+    .feature h3 {
+      font-family: var(--font-sans);
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .feature p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Full-width photography band */
+    .photo-band {
+      position: relative;
+      z-index: 1;
+      background: var(--color-bg);
+      padding: 0 3rem 6rem;
+    }
+
+    .photo-band figure { max-width: 1100px; margin: 0 auto; }
+
+    .photo-band img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .photo-band figcaption {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      margin-top: 1rem;
+    }
+
+    /* Watch section */
+    .video-grid {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .video-grid figure { margin: 0; }
+
+    .video-grid video {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+    }
+
+    .video-grid figcaption {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      margin-top: 1rem;
+    }
+
+    .watch-head { max-width: 720px; margin: 0 auto; }
+
+    /* Studio section */
+    .studio-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .studio-grid img { width: 100%; height: auto; display: block; }
+
+    /* Ownership band */
+    .ownership-section {
+      position: relative;
+      z-index: 1;
+      background: var(--color-bg-elevated);
+      padding: 8rem 3rem;
+      text-align: center;
+    }
+
+    .ownership-section .statement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--color-text);
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .ownership-section .statement-sub {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    /* Quote section */
+    .quote-section {
+      position: relative;
+      z-index: 1;
+      background: var(--color-bg);
+      padding: 6rem 3rem 4rem;
+    }
+
+    .quotes-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+    }
+
+    .quote { text-align: center; }
+
+    .quote blockquote {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .quote cite {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    .accolade {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .accolade-text {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .accolade-laurel { width: 60px; height: auto; opacity: 0.5; }
+
+    /* CTA Section */
+    .cta-section {
+      position: relative;
+      z-index: 1;
+      padding: 10rem 3rem;
+      text-align: center;
+      background: var(--color-bg-elevated);
+    }
+
+    .cta-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      margin-bottom: 2rem;
+    }
+
+    .cta-section h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-section p {
+      font-family: var(--font-sans);
+      color: var(--color-text-muted);
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .cta-icon {
+      display: block;
+      width: 120px; height: 120px;
+      margin: 0 auto 2rem;
+      border-radius: 26.5%;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-icon:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .cta-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 4rem;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--color-text-subtle);
+    }
+
+    .footer-links { display: flex; gap: 2.5rem; }
+
+    .footer-links a {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover { color: var(--color-text); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 1.5rem 2rem; }
+      .nav-toggle { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        width: 100%; height: 100vh;
+        background: var(--color-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-links.active { opacity: 1; visibility: visible; }
+      .nav-links a { font-size: 1rem; color: var(--color-text); }
+
+      .hero { padding: 6rem 1.5rem; min-height: 85vh; }
+      .content-section { padding: 4rem 1.5rem; }
+      .photo-band { padding: 0 1.5rem 4rem; }
+      .features { grid-template-columns: 1fr; gap: 2rem; }
+      .video-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .studio-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .ownership-section { padding: 6rem 1.5rem; }
+      .quote-section { padding: 4rem 1.5rem; }
+      .cta-section { padding: 6rem 1.5rem; }
+
+      footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Polychord</a>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#watch">Watch</a></li>
+      <li><a href="#studio">In the Studio</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a href="https://www.apposite.ai">Apposite</a></li>
+      <li><a href="/ja/" lang="ja">日本語</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg">
+        <video autoplay muted loop playsinline poster="media/polychord-background.jpg">
+          <source src="media/polychord-background.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-content">
+        <a href="#studio" class="announce-pill"><span class="accent">New</span> &mdash; Version 3: AUv3 plugin, MIDI in, multi-track export</a>
+        <p class="hero-label">Apple Staff Favorite &middot; For iPad</p>
+        <h1>Polychord</h1>
+        <p class="hero-tagline">A full band at your fingertips.</p>
+        <div class="hero-cta">
+          <a href="#watch" class="btn btn-outline">Watch it in action</a>
+          <a href="https://apps.apple.com/us/app/polychord/id402625491" target="_blank" rel="noopener">
+            <img src="images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.png" alt="Download on the App Store" class="app-store-badge">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="features">
+      <div class="content-section-inner">
+        <p class="section-label">The Instrument</p>
+        <h2>Polychord turns your iPad into a chord instrument</h2>
+        <p>Nine chord circles hold every chord in your key &mdash; arranged so the right one is always under your fingers. Tap a circle to hear it, and the ring around it offers the colors: sevenths, sixths, suspensions. Strum across the keys like a harp. You can't hit a wrong note, and you never have to stop and think.</p>
+        <p>Flip on Auto Accompany and a rhythm section falls in behind you: bass and drums that follow every chord change you make, in styles from folk to funk to krautrock. One finger becomes a band.</p>
+        <p>Whether you've played for twenty years or never learned an instrument, Polychord closes the gap between imagining music and making it.</p>
+
+        <div class="features">
+          <div class="feature">
+            <h3>Chord Circles</h3>
+            <p>Nine circles covering the full harmony of any major or minor key, with sevenths, sixths, suspensions, and more on the ring around each one.</p>
+          </div>
+          <div class="feature">
+            <h3>Chord Palettes</h3>
+            <p>Palettes for folk, jazz, gospel, bossa nova, soul, cinematic, and more &mdash; new harmonic territory, one tap away.</p>
+          </div>
+          <div class="feature">
+            <h3>Strum Keys</h3>
+            <p>Strum across the keys like a harp, with pitch bend. Everything stays in key.</p>
+          </div>
+          <div class="feature">
+            <h3>Auto Accompany</h3>
+            <p>Bass lines and drum patterns that follow your chords, with adjustable tempo and rhythm patterns.</p>
+          </div>
+          <div class="feature">
+            <h3>Arpeggiator</h3>
+            <p>Adjustable direction, rate, and octave span &mdash; from gentle rolls to driving patterns.</p>
+          </div>
+          <div class="feature">
+            <h3>Wavetable Synth</h3>
+            <p>Built-in synth engine with ADSR envelopes, filter, delay, and bitcrusher.</p>
+          </div>
+          <div class="feature">
+            <h3>Record &amp; Loop</h3>
+            <p>When something good happens, hit record. Loop, layer, and bounce your performance to audio.</p>
+          </div>
+          <div class="feature">
+            <h3>Multi-track MIDI Export</h3>
+            <p>Export chords, strum, bass, arpeggiator, and drums on separate tracks, ready for your DAW.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="photo-band">
+      <figure>
+        <img src="images/shots/shot-2.jpg" alt="Polychord's Auto Accompany panel on iPad" loading="lazy">
+        <figcaption>Auto Accompany &mdash; a rhythm section that follows every change</figcaption>
+      </figure>
+    </div>
+
+    <section class="content-section" id="watch" style="padding-top:2rem">
+      <div class="watch-head">
+        <p class="section-label">Watch</p>
+        <h2>See it in action</h2>
+        <p>Two minutes with Polychord says more than any feature list.</p>
+      </div>
+      <div class="video-grid">
+        <figure>
+          <video controls preload="none" playsinline poster="media/polychord-tour-en-poster.jpg">
+            <source src="media/polychord-tour-en.mp4" type="video/mp4">
+          </video>
+          <figcaption>A tour of the instrument</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline poster="media/polychord-dance-en-poster.jpg">
+            <source src="media/polychord-dance-en.mp4" type="video/mp4">
+          </video>
+          <figcaption>Building a track with Auto Accompany</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section" id="studio" style="background: var(--color-bg-elevated)">
+      <div class="studio-grid">
+        <div>
+          <p class="section-label">In the Studio</p>
+          <h2>Polychord comes with you</h2>
+          <p>The AUv3 MIDI-effect plugin puts the chord grid inside DAWs like Logic Pro that support MIDI effects &mdash; and MIDI in and out means Polychord can play, or be played by, everything else you own.</p>
+          <p>Trigger chords from a hardware keyboard. Split your MIDI output to drive multiple instruments at once. Bounce a sketch to audio, or hand your DAW the whole arrangement as multi-track MIDI &mdash; chords, strum, bass, arpeggiator, and drums, each on its own track.</p>
+        </div>
+        <figure style="margin:0">
+          <img src="images/shots/shot-5.jpg" alt="Polychord's MIDI panel: sound engine and MIDI output toggles" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="ownership-section">
+      <p class="statement">One-time purchase. No subscription, no in&#8209;app purchases, no account.</p>
+      <p class="statement-sub">Your music stays yours</p>
+    </section>
+
+    <section class="quote-section">
+      <div class="quotes-grid">
+        <div class="quote">
+          <blockquote>"An inspiring way to create music."</blockquote>
+          <cite>&mdash; Engadget</cite>
+        </div>
+        <div class="quote">
+          <blockquote>"One of the most straightforward to use apps I've seen."</blockquote>
+          <cite>&mdash; Palm Sounds</cite>
+        </div>
+      </div>
+      <div class="accolade">
+        <p class="accolade-text">Apple Staff Favorite</p>
+        <img src="images/laurel.png" alt="" class="accolade-laurel">
+      </div>
+    </section>
+
+    <section class="cta-section" id="download">
+      <p class="cta-label">Available Now</p>
+      <a href="https://apps.apple.com/us/app/polychord/id402625491" target="_blank" rel="noopener" class="cta-icon">
+        <img src="images/polychord-icon.png" alt="Polychord">
+      </a>
+      <h2>Rediscover the joy of play</h2>
+      <p>Polychord for iPad. Now better than ever.</p>
+      <div class="cta-buttons">
+        <a href="https://apps.apple.com/us/app/polychord/id402625491" target="_blank" rel="noopener">
+          <img src="images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.png" alt="Download on the App Store" class="app-store-badge">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      &copy; 2026 Apposite &mdash; Polychord and the Polychord logo are trademarks of Apposite.
+    </div>
+    <div class="footer-links">
+      <a href="https://www.apposite.ai">Apposite</a>
+      <a href="/support.html">Support</a>
+      <a href="https://youtube.com/@dreamwieber">YouTube</a>
+      <a href="/ja/" lang="ja">日本語</a>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.querySelector('nav');
+    const heroBg = document.querySelector('.hero-bg');
+    const heroContent = document.querySelector('.hero-content');
+    const heroHeight = window.innerHeight;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+
+      if (scrollY > 100) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+
+      if (heroBg && scrollY < heroHeight) {
+        const progress = scrollY / heroHeight;
+        heroBg.style.opacity = 1 - progress * 1.2;
+        heroBg.style.transform = `scale(${1 + progress * 0.05})`;
+        if (heroContent) {
+          heroContent.style.opacity = 1 - progress * 2;
+        }
+      }
+    });
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
 </html>

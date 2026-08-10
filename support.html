@@ -1,186 +1,414 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polychord Support</title>
+  <meta name="description" content="Help and frequently asked questions for Polychord, the chord instrument for iPad — playing, sound shaping, MIDI, the AUv3 plugin, and recording.">
+  <link rel="canonical" href="https://polychordapp.com/support.html">
+  <link href="images/polychord-icon.png" rel="shortcut icon" type="image/png">
+  <link href="images/polychord-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Darker+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0f0f0e;
+      --color-bg-elevated: #171715;
+      --color-text: #f5f3ef;
+      --color-text-muted: #a09a8f;
+      --color-text-subtle: #5c584f;
+      --color-accent: #c4492f;
+      --color-border: rgba(245, 243, 239, 0.08);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Darker Grotesque', -apple-system, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-	<head>
-		<meta charset="utf-8"/>
-		<title>polychord: support</title>
-		<!--[if lt IE 9]>
-			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-		<![endif]-->
-		<link rel="stylesheet" media="all" href="stylesheets/lessframework.css"/>
-		<meta name="viewport" content="width=device-width, initial-scale=1"/>
-		<!-- Adding "maximum-scale=1" fixes the Mobile Safari auto-zoom bug: http://filamentgroup.com/examples/iosScaleBug/ -->
-<script type="text/javascript">
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-7058828-4']);
-  _gaq.push(['_trackPageview']);
+    html { font-size: 16px; scroll-behavior: smooth; }
 
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+    }
 
-</script>
-	</head>
+    ::selection { background: var(--color-accent); color: white; }
 
-	<body lang="en">
-		<div id="container">
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 15, 14, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
 
-			<nav id="top_nav">
+    .logo {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      text-decoration: none;
+    }
 
-				<ul>
-						<li>
-							<a href="videos.html">Watch &amp; Learn</a>
-						</li>
-						<li>
-							<a href="listen.html">Listen</a>
-						</li>
-						<li>
-							<a href="features.html">Features</a>
-						</li>
-						<li>
-							<a href="gallery.html">Gallery</a>
-						</li>
-						<li>
-							<a href="https://apps.apple.com/us/app/polychord/id402625491"><img alt="buy polychord" src="images/buy-button.png" style="vertical-align:text-top;position:relative;top:-.5em"></a>
-						</li>
-				</ul>	<a href="index.html"  ><img alt="polychord" src="images/polychordLogo.png" style="position:absolute;left:0;top:-15px"></a>
+    .nav-links { display: flex; gap: 3rem; list-style: none; }
 
-			</nav>
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
 
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--color-text);
+      transition: width 0.4s var(--ease-out-expo);
+    }
 
-			<h3>Frequently Asked Questions (FAQ)</h3>
-			<ul class="faq">
-				<li><a href="#velocity">I can't hear anything / notes are very quiet / how do I turn off the velocity feature?</a></li>
-				<li><a href="#q1">How can I record / save / share my songs?</a></li>
-				<li><a href="#q2">How do I use polychord as a MIDI controller?</a></li>
-				<li><a href="#multitasking">How do I use virtual MIDI to control other apps?</a></li>
+    .nav-links a:hover { color: var(--color-text); }
+    .nav-links a:hover::after { width: 100%; }
 
-				<li><a href="#q2a">What happened to the arpeggiator speed options?</a></li>
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 101;
+    }
 
-				<li><a href="#q3">What are 'Attack', 'Release', 'Decay', 'Sustain'?</a></li>
-				<li><a href="#q3a">How do the different strum scale settings work?</a></li>
+    .nav-toggle span {
+      width: 20px; height: 1.5px;
+      background: var(--color-text);
+      transition: all 0.3s ease;
+    }
 
-				<li><a href="#q4">How do I turn on the drums / other auto-accompaniment ?</a></li>
-				<li><a href="#q5">How do I change the speed of the beat?</a> </li>
-				<li><a href="#q6">I'm trying to play a song,  and I'm missing a chord I need...
-</a></li>
-				<li><a href="#q7">What is 'bitshift' ?</a></li>
-				<li><a href="#q8">Are there be more / different instrument sounds?</a></li>
-				<li><a href="#q9">Why doesn't polychord do X,Y,Z?</a></li>
-				<li><a href="#q10">Who manages Polychord?</a></li>
-			</ul>
-			<br><br>
-				<h3 id="#velocity">Q) I can't hear anything / notes are very quiet / how do I turn off the velocity feature?</h3>
-				<p>If you aren't hearing anything at all, first make sure the device volume is up. Next, check to make sure polychord's master volume is up (look in the Volume Mixer panel).</p>
-				<p>If you would like to turn off the touch pressure velocity (which makes notes louder the harder you press), there is a setting in both the "Strum" &amp; "Chord" settings panels called "touch pressure". If you turn it off, the notes will play at full volume regardless of how hard (or soft) you press.</p>
-				<p>The touch pressure uses the iPad's accelerometer, meaning that if the iPad is locked into a dock or has no freedom of movement, the touch pressure will not work (and the notes will likely be quiet). If you have the iPad in a dock (like the Alesis iO dock), we recommend not using the touch pressure feature.</p>
-				<p>Finally, we are going to be submitting an update to boost the overall volume of the app. A lot of you have requested that the app be louder; we've listened and are going to submit an update very soon to address this.</p>
-			<h3 id="q1">Q) How can I record / save / share my songs?</h3>
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
 
-			<p>A) Simply update to version 2 and start using the new record features, and soundCloud integration! To record, simply hit the record button and start playing. When you're done, hit stop, or hit the record button again. You'll be prompted to save the song, title it, etc. You can record thousands of takes because the file size remains very small until you're ready to upload to soundCloud.</p>
+    /* Page header */
+    .page-header {
+      padding: 12rem 3rem 4rem;
+      text-align: center;
+    }
 
-				<h3 id="q2">Q) How do I use polychord as a MIDI controller? </h3>
+    .page-header .eyebrow {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      margin-bottom: 1rem;
+    }
 
-			<p>A) Yes, see our <a href="http://polychordapp.com/midi.html">MIDI tutorial</a></p>
+    .page-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
 
-				<h3 id="multitasking">Q) How do I use virtual MIDI to control other apps? </h3>
-				<p>You've probably seen our BETA videos where <a href="http://vimeo.com/27918905">polychord is controlling other apps which are running in the background using virtual MIDI</a>, and would like to do the same. Please note that at this time, there are no synths on the app store that we know of that support this. We are lucky enough to have pre-release copies of a few synths that will support it soon, but these are not yet available to the public. We are working with developers to get a list together of which apps support this feature.</p>
-				<p>You can already use polychord with MoDrum or FunkBox running in the background, and they will receive both notes as well as timing/sync. Please refer to those developer's websites for instructions on how to receive MIDI from other apps through virtual MIDI.</p>
-				<p>Please note that virtual MIDI and multitasking is going to be *very* limited on first generation iPads. The processors are simply not fast enough to run more than one or two apps at a time -- and even then, apps are going to compete for resources.</p>
-				<p>Many developers have <a href="http://groups.google.com/group/open-music-app-collaboration">begun working together</a> to find ways to optimize their apps, and make them play nicely with each other through multitasking and virtual MIDI. This is a very exciting development, but expect it to take a significant amount of time before it is 'ready for primetime'.</p>
-				<p>By default, polychord sends MIDI out to all available ports, including virtual ports. You simply must decide which instruments to send by turning them on in the MIDI settings panel.</p>
+    .page-header .subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-text-muted);
+    }
 
-				<h3 id="q2a">What happened to the arpeggiator speed options?</h3>
-				<p>By default, the new arpeggiator is set to 4/4 time. The next several time signatures are the same as medium, fast and hyper in version 1. Play around with the different time signatures, we think you'll agree that the new way is way more powerful!</p>
+    /* FAQ */
+    .faq {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 3rem 8rem;
+    }
 
+    .faq-group { padding: 3rem 0; border-top: 1px solid var(--color-border); }
+    .faq-group:first-child { border-top: none; }
 
+    .faq-group > h2 {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 2.5rem;
+    }
 
-			<h3 id="q3">Q) What are 'Attack', 'Release', 'Decay', 'Sustain'?</h3>
+    .faq-item { margin-bottom: 2.5rem; }
+    .faq-item:last-child { margin-bottom: 0; }
 
-<p>			A) These sliders control the 'shape' of the sound you're playing. In other words, whether the sound is short and percussive, slow and smooth, etc.
-</p>
-			<p>Attack is how quickly the sound reaches its full volume.  Release is how long the sound takes to die out.  Sustain is how loud the sound remains when a key is held down.  Decay is how long it takes to get down to the Sustain volume.  A piano, for instance, has a very short attack, no sustain, a medium decay, and a short or long release (longer release means the notes 'ring out').</p>
+    .faq-item h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
 
-<p>			We realize this may be a little advanced for the casual player,  so we're working on some presets that will make changing the sound shape easier.
-</p>
-<h3 id="q3a">Q) How do the different strum scale settings work?</h3>
-<p>If the strum is set to 'chord', each of the keys will play the individual notes of whatever chord is selected (i.e., whatever chord circle you've last hit). If you set it to a scale, the keys will play the notes of that scale according to the musical key you are in (which is set by the key selector buttons along the top of the chord circles, under major and minor).
+    .faq-item p {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
 
-<h3  id="q4">			Q) How do I turn off the drums / other auto-accompaniment ?
-</h3>
-			<p>A) Press the red switch button in the auto accompany section of the main settings panel. The button next to the switch lets you change beats</p>
+    .faq-item p:last-child { margin-bottom: 0; }
 
-			<h3 id="q5">Q) How do I change the speed of the beat?  </h3>
+    .faq-item a { color: var(--color-text); }
 
-			<p>A) Slide the tempo slider in the Auto Accompany section of the main settings panel. You can also tap the BPM text input and type in an exact amount. If you type in a BPM, it will allow you to set the beat as high as 500 BPM -- useful for generating interesting textures, especially when combined with bit-shifted drums.</p>
+    /* Contact */
+    .contact-section {
+      background: var(--color-bg-elevated);
+      padding: 8rem 3rem;
+      text-align: center;
+    }
 
-			<h3 id="q6"> Q) I'm trying to play a song,  and I'm missing a chord I need</h3>
+    .contact-section h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
 
-		<p>	A) We're working on making it easy to swap out chords, and customize the palette.  In the meantime, here's some background on polychord's palettes that might help:</p>
+    .contact-section p {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
 
-			<p>To make polychord easy for anyone to play,  the chords on the screen are the chords that fit into a particular musical key.  By default,  polychord opens in C Major.  The chords available are the 7 chords in that key, plus two 'accidental' chords.  </p>
+    .contact-section a {
+      color: var(--color-text);
+      font-size: 1.15rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-text-subtle);
+      transition: border-color 0.3s ease;
+    }
 
-			<p>If you're looking up tabs on the internet,  sometimes it can be hard to figure out what key the song is in.  The quickest way is to flip through the different keys (C-B, Major/Minor, along the top of the screen) until you find the key that has all of the chords you need in it.  </p>
+    .contact-section a:hover { border-color: var(--color-text); }
 
-<p>			Even with that,  you still might find that some songs actually change key in the middle of a song (the Beach Boys, for instance, do this a lot).
-</p>
-		<p>	While the current palette may sometimes be restrictive,  there is an educational aspect to it;  you get to see what key a song is actually in,  and you get to see how bands change keys in a song as a means of artistic expression.</p>
+    /* Footer */
+    footer {
+      padding: 2rem 4rem;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-<p>			We'll post on our Facebook page when we have an update out for customizing your polychord palette.  Thanks for your patience!
-</p>
-<h3 id="q7">			Q) What is 'bitshift' ?
-</h3>
-			<p>A) The bitshift feature gives your instruments the sound of vintage video game systems,  like the Nintendo Entertainment System (NES), or Commodore 64 (C64 / SID).  </p>
+    .footer-left {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--color-text-subtle);
+    }
 
+    .footer-links { display: flex; gap: 2.5rem; }
 
-<h3 id="q8">			Q) Will there be more / different instrument sounds?
-</h3>		<p>	A)  Yes,  we're working on expanding the tonal range of polychord.  Additionally,  MIDI support will allow you to use polychord to play your software instruments (in Garageband, Logic, Pro Tools, etc),  which will give you infinite sound possibilities.  </p>
+    .footer-links a {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
 
+    .footer-links a:hover { color: var(--color-text); }
 
-<h3 id="q9">			Q)  Why doesn't polychord do X,Y,Z?
-</h3>
-		<p>	A) We want to make sure that every version of polychord provides a great experience for you.  Our primary focus early on was to build an instrument that could be played easily by just about anyone,  and that song writers could use to come up with interesting musical combinations.  </p>
+    @media (max-width: 768px) {
+      nav { padding: 1.5rem 2rem; }
+      .nav-toggle { display: flex; }
 
-			<p>We also want the program to be rock-solid-stable.  We hate apps that crash, and we go through great lengths to make sure ours doesn't.  So,  we're only going to add features when they're absolutely ready, and have been thoroughly tested.</p>
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        width: 100%; height: 100vh;
+        background: var(--color-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
 
-			<p>That said,  we have a TON of exciting plans for future releases of polychord.  Most of the biggest feature requests are already in development.  We encourage you to 'like' polychord on Facebook,  and post ideas for features on our feature discussion page.  </p>
+      .nav-links.active { opacity: 1; visibility: visible; }
+      .nav-links a { font-size: 1rem; color: var(--color-text); }
 
-		<h3 id="q10">	Q)  Who manages Polychord?</h3>
+      .page-header { padding: 9rem 1.5rem 3rem; }
+      .faq { padding: 1rem 1.5rem 5rem; }
+      .contact-section { padding: 6rem 1.5rem; }
 
-		<p>	A)  Polychord is now managed by <a href="http://www.apposite.ai">Apposite</a>.</p>
+      footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">Polychord</a>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/#watch">Watch</a></li>
+      <li><a href="/#studio">In the Studio</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="https://www.apposite.ai">Apposite</a></li>
+      <li><a href="/ja/" lang="ja">日本語</a></li>
+    </ul>
+  </nav>
 
-			<h2>How to contact us</h2>
-			<p>If you have a question that's not answered here, you can contact <a href="mailto:support@polychordapp.com">support@polychordapp.com</a>
+  <main>
+    <header class="page-header">
+      <p class="eyebrow">Help &amp; Documentation</p>
+      <h1>Support</h1>
+      <p class="subtitle">Answers to the questions we hear most.</p>
+    </header>
 
-			</div>
+    <div class="faq">
 
+      <section class="faq-group" id="playing">
+        <h2>Playing</h2>
 
+        <div class="faq-item">
+          <h3>I'm trying to play a song, and I'm missing a chord I need.</h3>
+          <p>The chords on screen are the chords that fit the musical key you've chosen &mdash; by default, Polychord opens in C major. If a song calls for a chord you don't see, flip through the keys along the top of the screen (C through B, major and minor) until you find the one that has all the chords you need. Trying a different chord palette can help too &mdash; each palette arranges different harmony under your fingers.</p>
+          <p>If you're reading tabs from the internet, this is also the quickest way to discover what key a song is actually in. And some songs really do change key partway through &mdash; the Beach Boys did it all the time. When that happens, change key along with the song.</p>
+        </div>
 
-				<div style="clear:both"><br></div>
+        <div class="faq-item">
+          <h3>How do the strum key settings work?</h3>
+          <p>When the strum is set to <em>chord</em>, the keys play the individual notes of whichever chord you last touched. Set it to a scale instead, and the keys play that scale in your current key &mdash; so solos always land in tune with your chords.</p>
+        </div>
 
-					<div style="clear:both"><br></div>
-					<div id="footer">
-						<ul>
-							<li>
-								<a href="https://www.facebook.com/pages/Polychord-App/115560008506036?ref=ts"><img alt="" src="images/facebook.png" style="vertical-align:-.1em"> Join our facebook page</a>
-							</li><!--
-							--><li>
-								<a href="https://twitter.com/#!/polychordapp"><img alt="" src="images/twitter.png" style="vertical-align:-.1em"> Follow us on twitter</a>
-							</li><!--
-							--><li>
-								<a href="support.html"><img alt="" src="images/help.png" style="vertical-align:-.1em"> Help &amp; Support</a>
-							</li><!--
-							--><li style="margin-right:0">
-								<img  alt="" src="images/blogSoon.png" style="vertical-align:-.1em;"><span class="disabled"> Blog (coming soon)</span>
-							</li>
-						</ul><br/><br/>
-							<div style="clear:both">
-							 <a href="/about.html">About Apposite</a><br/><br/>
-							</div>
-						<p class="copyright">Polychord and the Polychord logo are trademarks of <a href="http://www.apposite.ai">Apposite</a>. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. iPad is a trademark of Apple Inc.</p>
-					</div>
-		</body>
-	</html>
+        <div class="faq-item">
+          <h3>Notes are quiet, or louder the harder I press. Can I change that?</h3>
+          <p>First check the device volume, then Polychord's master volume in the Volume Mixer panel. If you'd rather every note play at full volume regardless of touch, turn off the <em>touch pressure</em> setting, found in both the Strum and Chord settings panels.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I turn Auto Accompany on and off, or change the beat?</h3>
+          <p>The Auto Accompany section of the settings panel has the on/off switch, and the button beside it chooses the rhythm pattern. Slide the tempo slider to change speed, or tap the BPM readout and type an exact number &mdash; it goes as high as 500 BPM, which is more useful for generating textures than for keeping time.</p>
+        </div>
+      </section>
+
+      <section class="faq-group" id="sound">
+        <h2>Sound</h2>
+
+        <div class="faq-item">
+          <h3>What are Attack, Decay, Sustain, and Release?</h3>
+          <p>These sliders shape the sound &mdash; whether it's short and percussive, or slow and smooth. <em>Attack</em> is how quickly a note reaches full volume. <em>Decay</em> is how long it takes to settle down to the sustain level. <em>Sustain</em> is how loud the note stays while you hold it. <em>Release</em> is how long it rings out after you let go. A piano, for instance, has a very short attack, no sustain, and a release that lets notes ring.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is bitshift?</h3>
+          <p>Bitshift gives your instruments the sound of vintage game hardware &mdash; think NES or Commodore 64. Try it on the drums at high tempos.</p>
+        </div>
+      </section>
+
+      <section class="faq-group" id="midi">
+        <h2>MIDI &amp; the AUv3 Plugin</h2>
+
+        <div class="faq-item">
+          <h3>How do I use Polychord to play other instruments?</h3>
+          <p>Turn on MIDI output in the MIDI settings panel and Polychord will play any app or hardware that accepts MIDI &mdash; turn each part (chords, strum, bass, arpeggiator, drums) on or off individually. You can also split your MIDI output across channels to drive multiple instruments at once in DAWs like Logic Pro &mdash; strum keys playing a grand piano while the chords hold down strings.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I trigger chords from a hardware keyboard?</h3>
+          <p>Yes. With MIDI input enabled, incoming notes trigger Polychord's chords &mdash; set the base note the chords are mapped from in the MIDI settings panel.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I use the AUv3 plugin?</h3>
+          <p>The Polychord AUv3 is a MIDI-effect plugin: it puts the chord grid inside your host, where it plays the host's instruments. Add it as a MIDI effect on an instrument track in a DAW that supports MIDI effect plug-ins, like Logic Pro. Note that hosts which only support AUv3 <em>instruments</em> won't list a MIDI effect &mdash; that's a host limitation, not a missing install.</p>
+        </div>
+      </section>
+
+      <section class="faq-group" id="recording">
+        <h2>Recording &amp; Export</h2>
+
+        <div class="faq-item">
+          <h3>How do I record and share my songs?</h3>
+          <p>Hit record and play. When you stop, you'll be prompted to save the take &mdash; from there you can loop it, layer more parts on top, and bounce the result to an audio file to share via Files or AirDrop.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I get a performance into my DAW?</h3>
+          <p>Two ways: bounce to audio, or export multi-track MIDI &mdash; chords, strum, bass, arpeggiator, and drums each arrive on their own track, ready to reassign to your own instruments.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="contact-section">
+      <h2>Need more help?</h2>
+      <p>If your question isn't answered here, write to us:</p>
+      <p><a href="mailto:support@apposite.ai">support@apposite.ai</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      &copy; 2026 Apposite &mdash; Polychord and the Polychord logo are trademarks of Apposite.
+    </div>
+    <div class="footer-links">
+      <a href="https://www.apposite.ai">Apposite</a>
+      <a href="support.html">Support</a>
+      <a href="https://youtube.com/@dreamwieber">YouTube</a>
+      <a href="/ja/" lang="ja">日本語</a>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
